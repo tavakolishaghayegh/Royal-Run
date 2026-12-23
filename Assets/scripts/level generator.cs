@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class levelgenerator : MonoBehaviour
@@ -7,10 +8,10 @@ public class levelgenerator : MonoBehaviour
     [SerializeField] Transform chunkParent;
     [SerializeField] float chunkLength=10f;
     [SerializeField] float MoveSpeed=8f;
-    GameObject[] chunks=new GameObject[12];
+    List<GameObject> chunks=new List<GameObject>();
     void Start()
   {
-    SpawnChunks();
+    SpawnStartingChunks();
 
   }
   void Update()
@@ -18,28 +19,33 @@ public class levelgenerator : MonoBehaviour
     moveChunks();
   }
 
-  void SpawnChunks()
+  void SpawnStartingChunks()
   {
     for (int i = 0; i < startingChunksAmount; i++)
     {
-      float spawnPositionZ = CalculateSpawnPostionZ(i);
-      Vector3 chunkSpawnPos = new Vector3(transform.position.x, transform.position.y, spawnPositionZ);
-      GameObject newChunk= Instantiate(chunkPrefab, chunkSpawnPos, Quaternion.identity, chunkParent);
-      chunks[i]=newChunk;
+      SpawnChunk();
     }
   }
 
-   float CalculateSpawnPostionZ(int i)
+  private void SpawnChunk()
+  {
+    float spawnPositionZ = CalculateSpawnPostionZ();
+    Vector3 chunkSpawnPos = new Vector3(transform.position.x, transform.position.y, spawnPositionZ);
+    GameObject newChunk = Instantiate(chunkPrefab, chunkSpawnPos, Quaternion.identity, chunkParent);
+    chunks.Add(newChunk);
+  }
+
+  float CalculateSpawnPostionZ()
   {
     float spawnPositionZ;
-    if (i == 0)
+    if (chunks.Count == 0)
     {
       spawnPositionZ = transform.position.z;
 
     }
     else
     {
-      spawnPositionZ = transform.position.z + (i * chunkLength);
+      spawnPositionZ=chunks[chunks.Count-1].transform.position.z+chunkLength;
 
     }
 
@@ -47,10 +53,16 @@ public class levelgenerator : MonoBehaviour
   }
   void moveChunks()
     {
-        for (int i = 0; i < chunks.Length; i++)
+        for (int i = 0; i < chunks.Count; i++)
         {
-            chunks[i].transform.Translate(-transform.forward * (MoveSpeed * Time.deltaTime));
-            
+            GameObject chunk=chunks[i];
+            chunk.transform.Translate(-transform.forward * (MoveSpeed * Time.deltaTime));
+            if (chunk.transform.position.z<= Camera.main.transform.position.z - chunkLength)
+            {
+              chunks.Remove(chunk);
+                Destroy(chunk);
+                SpawnChunk();
+            }
         }
         
     }
