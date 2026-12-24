@@ -5,7 +5,7 @@ public class Obstaclespawner : MonoBehaviour
 {
     [SerializeField] GameObject ObstaclePrefab; 
     [SerializeField] float obstacleSpawnTime=1f;
-    int obstaclesSpawned=0;
+    
     void Start()
     {
        StartCoroutine(SpawnobstacleRoutine());
@@ -13,11 +13,11 @@ public class Obstaclespawner : MonoBehaviour
         
     }
     IEnumerator SpawnobstacleRoutine(){
-        while (obstaclesSpawned<5)
+        while (true)
         {
             yield return new WaitForSeconds(obstacleSpawnTime);
-            Instantiate(ObstaclePrefab,transform.position,Quaternion.identity);
-            obstaclesSpawned++;
+            Instantiate(ObstaclePrefab,transform.position,Random.rotation);
+            
         }
         
         
