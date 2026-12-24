@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] float movespped=5f;
+    [SerializeField] float xClamp = 2f;
+    [SerializeField] float zClamp = 2f;
     Vector2 movement;
     Rigidbody rigidbody;
 
@@ -26,6 +28,10 @@ public class PlayerController : MonoBehaviour
         Vector3 currentPosition=rigidbody.position;
         Vector3 moveDirection=new Vector3(movement.x,0f,movement.y);
         Vector3 newPosition=currentPosition+moveDirection*(movespped*Time.fixedDeltaTime);
+        newPosition.x = Mathf.Clamp
+        (newPosition.x,-xClamp,xClamp);
+        newPosition.z = Mathf.Clamp
+        (newPosition.z,-zClamp,zClamp);
         rigidbody.MovePosition(newPosition);
         
     }
