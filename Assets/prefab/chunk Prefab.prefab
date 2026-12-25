@@ -155,6 +155,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5691872756263326800}
+  - component: {fileID: -8161945255145632880}
   m_Layer: 0
   m_Name: chunk Prefab
   m_TagString: Untagged
@@ -180,6 +181,23 @@ Transform:
   - {fileID: 3770001839355322318}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-8161945255145632880
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8989715089983499964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f10dd4f74a41479386359542d7f8f57, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chunks
+  FencePrefab: {fileID: 3080203327895718648, guid: 875e061375edc4552988ecd4e3e04b7a, type: 3}
+  lanse:
+  - -2.5
+  - 0
+  - 2.5
 --- !u!1001 &44996412376394443
 PrefabInstance:
   m_ObjectHideFlags: 0

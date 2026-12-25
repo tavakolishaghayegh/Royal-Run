@@ -81,7 +81,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2825555573044311191, guid: 08908fdc259a64e72b692c416920e591, type: 3}
       propertyPath: m_Size.y
-      value: 0.6115509
+      value: 0.5585264
       objectReference: {fileID: 0}
     - target: {fileID: 2825555573044311191, guid: 08908fdc259a64e72b692c416920e591, type: 3}
       propertyPath: m_Size.z
@@ -93,7 +93,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2825555573044311191, guid: 08908fdc259a64e72b692c416920e591, type: 3}
       propertyPath: m_Center.y
-      value: 0.7142245
+      value: 0.7407368
       objectReference: {fileID: 0}
     - target: {fileID: 2825555573044311191, guid: 08908fdc259a64e72b692c416920e591, type: 3}
       propertyPath: m_Center.z
@@ -149,7 +149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6479520048570628865, guid: 08908fdc259a64e72b692c416920e591, type: 3}
       propertyPath: m_LinearDamping
-      value: 0.2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6479520048570628865, guid: 08908fdc259a64e72b692c416920e591, type: 3}
       propertyPath: m_AngularDamping
