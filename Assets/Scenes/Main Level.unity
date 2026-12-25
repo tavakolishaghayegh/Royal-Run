@@ -163,8 +163,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96d8f176237b641ab86231ca8bd64759, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Obstaclespawner
-  ObstaclePrefab: {fileID: 6628775623048205445, guid: 1c684a8d8939b45249856c36b93669f7, type: 3}
+  ObstaclePrefabs:
+  - {fileID: 6628775623048205445, guid: 1c684a8d8939b45249856c36b93669f7, type: 3}
+  - {fileID: 5767001909960472421, guid: 4099f76697f044c508ec3c54bab6378e, type: 3}
+  - {fileID: 6776366046225887607, guid: 4951deb299930482ea5395eb7a8ed46f, type: 3}
+  - {fileID: 3819936442967040596, guid: 97336663a6f9a4d5f952957644c9e7e9, type: 3}
   obstacleSpawnTime: 3
+  obstacleParent: {fileID: 42924560}
+  spawnWidth: 4
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
