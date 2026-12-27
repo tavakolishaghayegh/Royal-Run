@@ -20,7 +20,7 @@ public class PlayerController : MonoBehaviour
   public void Move(InputAction.CallbackContext context)
     {
         movement=context.ReadValue<Vector2>();
-        Debug.Log(movement);
+        
         
     }
    void HandleMovement()
