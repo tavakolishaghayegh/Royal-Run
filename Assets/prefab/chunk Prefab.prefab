@@ -194,6 +194,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chunks
   FencePrefab: {fileID: 3080203327895718648, guid: 875e061375edc4552988ecd4e3e04b7a, type: 3}
+  ApplePrefab: {fileID: 8014508415859578071, guid: 67a8a3100868241f796f9f626e4c04a3, type: 3}
+  CoinPrefab: {fileID: 9080866215734223104, guid: dc0d37693d1d74aafba381d2bda1eb93, type: 3}
+  appleSpawnChance: 0.3
+  coinSpawnChance: 0.5
   lanse:
   - -2.5
   - 0

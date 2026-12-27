@@ -646,8 +646,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   movespped: 5
-  xClamp: 2
-  zClamp: 2
+  xClamp: 3
+  zClamp: 3
 --- !u!54 &1682452088
 Rigidbody:
   m_ObjectHideFlags: 0
