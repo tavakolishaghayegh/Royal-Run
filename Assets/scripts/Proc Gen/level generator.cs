@@ -8,6 +8,7 @@ public class levelgenerator : MonoBehaviour
     [SerializeField] Transform chunkParent;
     [SerializeField] float chunkLength=10f;
     [SerializeField] float MoveSpeed=8f;
+    [SerializeField] float minMoveSpeed=2f;
     List<GameObject> chunks=new List<GameObject>();
     void Start()
   {
@@ -17,6 +18,16 @@ public class levelgenerator : MonoBehaviour
   void Update()
   {
     moveChunks();
+  }
+  public void ChangeChunkMoveSpeed(float speedAmount)
+  {
+    MoveSpeed+=speedAmount;
+    if(MoveSpeed < minMoveSpeed)
+    {
+      MoveSpeed=minMoveSpeed;
+    }
+    Physics.gravity=new Vector3(Physics.gravity.x,Physics.gravity.y,Physics.gravity.z- speedAmount);
+    
   }
 
   void SpawnStartingChunks()

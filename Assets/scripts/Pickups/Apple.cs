@@ -2,8 +2,14 @@ using UnityEngine;
 
 public class Apple : Pickup
 {
+   [SerializeField]float adjustChangeMoveSpeedAmount=3f;
+  levelgenerator levelgenerator;
+  void Start()
+  {
+    levelgenerator=FindAnyObjectByType<levelgenerator>(); 
+  }
   protected override void onPickup()
   {
-    Debug.Log("power up");
+    levelgenerator.ChangeChunkMoveSpeed(adjustChangeMoveSpeedAmount);
   }
 }
