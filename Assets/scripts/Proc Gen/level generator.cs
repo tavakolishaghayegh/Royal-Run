@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class levelgenerator : MonoBehaviour
 {
+    [SerializeField] cameracontroller cameracontroller;
     [SerializeField] GameObject chunkPrefab;
     [SerializeField] int startingChunksAmount=12;
     [SerializeField] Transform chunkParent;
@@ -27,7 +28,7 @@ public class levelgenerator : MonoBehaviour
       MoveSpeed=minMoveSpeed;
     }
     Physics.gravity=new Vector3(Physics.gravity.x,Physics.gravity.y,Physics.gravity.z- speedAmount);
-    
+    cameracontroller.ChangeCameraFOV(speedAmount);
   }
 
   void SpawnStartingChunks()
