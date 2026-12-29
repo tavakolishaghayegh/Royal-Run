@@ -3,13 +3,20 @@ using UnityEngine;
 
 public class levelgenerator : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] cameracontroller cameracontroller;
     [SerializeField] GameObject chunkPrefab;
-    [SerializeField] int startingChunksAmount=12;
     [SerializeField] Transform chunkParent;
+    [Header("Level Settings")]
+    [Tooltip("The amount of chunks we start with")]
+    [SerializeField] int startingChunksAmount=12;
+    [Tooltip("Do not change chunk length value unless chunk prefab size reflects change")]
     [SerializeField] float chunkLength=10f;
     [SerializeField] float MoveSpeed=8f;
     [SerializeField] float minMoveSpeed=2f;
+    [SerializeField] float maxMoveSpeed=20f;
+    [SerializeField] float minGravityz=-22f;
+    [SerializeField] float maxGravityz=-2f;
     List<GameObject> chunks=new List<GameObject>();
     void Start()
   {
@@ -22,13 +29,20 @@ public class levelgenerator : MonoBehaviour
   }
   public void ChangeChunkMoveSpeed(float speedAmount)
   {
-    MoveSpeed+=speedAmount;
-    if(MoveSpeed < minMoveSpeed)
+    float newMoveSpeed=MoveSpeed+speedAmount;
+    newMoveSpeed=Mathf.Clamp(newMoveSpeed,minMoveSpeed,maxMoveSpeed);
+    
+    if(newMoveSpeed !=MoveSpeed)
     {
-      MoveSpeed=minMoveSpeed;
+      MoveSpeed=newMoveSpeed;
+      float newGravityz=Physics.gravity.z-speedAmount;
+      newGravityz=Mathf.Clamp(newGravityz,minGravityz,maxGravityz);
+      Physics.gravity=new Vector3(Physics.gravity.x,Physics.gravity.y,newGravityz);
+      
+      cameracontroller.ChangeCameraFOV(speedAmount);
     }
-    Physics.gravity=new Vector3(Physics.gravity.x,Physics.gravity.y,Physics.gravity.z- speedAmount);
-    cameracontroller.ChangeCameraFOV(speedAmount);
+    
+    
   }
 
   void SpawnStartingChunks()
