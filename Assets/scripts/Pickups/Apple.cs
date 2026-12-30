@@ -4,9 +4,9 @@ public class Apple : Pickup
 {
    [SerializeField]float adjustChangeMoveSpeedAmount=3f;
   levelgenerator levelgenerator;
-  void Start()
+  public void Init(levelgenerator levelgenerator)
   {
-    levelgenerator=FindAnyObjectByType<levelgenerator>(); 
+    this.levelgenerator=levelgenerator;
   }
   protected override void onPickup()
   {

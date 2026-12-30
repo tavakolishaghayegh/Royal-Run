@@ -5,9 +5,9 @@ public class Coin : Pickup
    [SerializeField] int scoreAmount=100;
     scoremanager scoremanager;
 
-     void Start()
+     public void Init(scoremanager scoremanager)
     {
-        scoremanager=FindAnyObjectByType<scoremanager>();
+       this.scoremanager=scoremanager;
         
     }
   protected override void onPickup()

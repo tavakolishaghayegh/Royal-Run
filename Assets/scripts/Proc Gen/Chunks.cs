@@ -12,12 +12,20 @@ public class Chunks : MonoBehaviour
    [SerializeField]float  coinSpawnChance=0.5f;
    [SerializeField] float coinSeperationLength=2f;
     [SerializeField] float[] lanse ={-2.5f,0f,2.5f };
+    levelgenerator levelgenerator;
+    scoremanager scoremanager;
      List<int> availablelane= new List<int>{0,1,2};
     void Start()
     {
         SpawnFences();
         SpawnApple();
         SpawnCoins();
+        
+    }
+    public void Init(levelgenerator levelgenerator, scoremanager scoremanager)
+    {
+        this.levelgenerator=levelgenerator;
+        this.scoremanager=scoremanager;
         
     }
 
@@ -47,8 +55,8 @@ public class Chunks : MonoBehaviour
        
         int selectedLane = SelectLane();
       Vector3 spawnPosition = new Vector3(lanse[selectedLane], transform.position.y, transform.position.z);
-      Instantiate(ApplePrefab, spawnPosition, Quaternion.identity, this.transform); 
-       
+      Apple newApple= Instantiate(ApplePrefab, spawnPosition, Quaternion.identity, this.transform).GetComponent<Apple>(); 
+       newApple.Init(levelgenerator);
     }
      void SpawnCoins()
     {
@@ -63,7 +71,8 @@ public class Chunks : MonoBehaviour
         {
             float spawnPositionZ= topofChunkZPos-(i * coinSeperationLength);
              Vector3 spawnPosition = new Vector3(lanse[selectedLane], transform.position.y, spawnPositionZ);
-             Instantiate(CoinPrefab, spawnPosition, Quaternion.identity, this.transform);
+            Coin newCoin= Instantiate(CoinPrefab, spawnPosition, Quaternion.identity, this.transform).GetComponent<Coin>();
+            newCoin.Init(scoremanager);
             
         }
       

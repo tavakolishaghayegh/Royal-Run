@@ -7,6 +7,7 @@ public class levelgenerator : MonoBehaviour
     [SerializeField] cameracontroller cameracontroller;
     [SerializeField] GameObject chunkPrefab;
     [SerializeField] Transform chunkParent;
+    [SerializeField] scoremanager scoremanager;
     [Header("Level Settings")]
     [Tooltip("The amount of chunks we start with")]
     [SerializeField] int startingChunksAmount=12;
@@ -57,8 +58,11 @@ public class levelgenerator : MonoBehaviour
   {
     float spawnPositionZ = CalculateSpawnPostionZ();
     Vector3 chunkSpawnPos = new Vector3(transform.position.x, transform.position.y, spawnPositionZ);
-    GameObject newChunk = Instantiate(chunkPrefab, chunkSpawnPos, Quaternion.identity, chunkParent);
-    chunks.Add(newChunk);
+    GameObject newChunkGo = Instantiate(chunkPrefab, chunkSpawnPos, Quaternion.identity, chunkParent);
+    chunks.Add(newChunkGo);
+    Chunks newChunk=newChunkGo.GetComponent<Chunks>();
+    newChunk.Init(this,scoremanager);
+    
   }
 
   float CalculateSpawnPostionZ()

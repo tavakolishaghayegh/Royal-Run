@@ -232,7 +232,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 45.08549
+  field of view: 65
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -605,7 +605,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 45.08549
+    FieldOfView: 65
     OrthographicSize: 5
     NearClipPlane: 0.3
     FarClipPlane: 1000
@@ -3692,6 +3692,7 @@ MonoBehaviour:
   cameracontroller: {fileID: 646988505}
   chunkPrefab: {fileID: 8989715089983499964, guid: 687c6cb941598454aa64719226554f73, type: 3}
   chunkParent: {fileID: 726900819}
+  scoremanager: {fileID: 1478665901}
   startingChunksAmount: 12
   chunkLength: 10
   MoveSpeed: 8
