@@ -232,7 +232,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 85
+  field of view: 75
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -605,7 +605,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 85
+    FieldOfView: 75
     OrthographicSize: 5
     NearClipPlane: 0.3
     FarClipPlane: 1000
@@ -3459,7 +3459,7 @@ MonoBehaviour:
   PlayerController: {fileID: 1682452087}
   TimeText: {fileID: 1798853145}
   gameOverText: {fileID: 2108943566}
-  startTime: 5
+  startTime: 60
 --- !u!1 &1682452084
 GameObject:
   m_ObjectHideFlags: 0
@@ -3849,10 +3849,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::levelgenerator
   cameracontroller: {fileID: 646988505}
-  chunkPrefab: {fileID: 8989715089983499964, guid: 687c6cb941598454aa64719226554f73, type: 3}
+  chunkPrefabs:
+  - {fileID: 5976574740819579237, guid: dec08537f5b16423f897d2612463aad3, type: 3}
+  - {fileID: 5976574740819579237, guid: fe28c86b10f0e40a681de0d8b487628d, type: 3}
+  - {fileID: 5976574740819579237, guid: 608d344caa89848689ec40d0030018c7, type: 3}
+  - {fileID: 8989715089983499964, guid: 687c6cb941598454aa64719226554f73, type: 3}
+  checkpointChunkPrefab: {fileID: 5976574740819579237, guid: abcc437e4116a4a778892dd6f1839de0, type: 3}
   chunkParent: {fileID: 726900819}
   scoremanager: {fileID: 1478665901}
   startingChunksAmount: 12
+  checkpointChunkInterval: 8
   chunkLength: 10
   MoveSpeed: 8
   minMoveSpeed: 2

@@ -25,6 +25,10 @@ public class GameManager : MonoBehaviour
     
     
   }
+  public void IncreaseTime(float amount)
+    {
+        timeLeft+= amount;
+    }
   public bool Returnsameover()
     {
         return gameOver;
