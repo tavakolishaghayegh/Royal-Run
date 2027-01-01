@@ -5,12 +5,14 @@ public class levelgenerator : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] cameracontroller cameracontroller;
-    [SerializeField] GameObject chunkPrefab;
+    [SerializeField] GameObject[] chunkPrefabs;
+    [SerializeField] GameObject checkpointChunkPrefab;
     [SerializeField] Transform chunkParent;
     [SerializeField] scoremanager scoremanager;
     [Header("Level Settings")]
     [Tooltip("The amount of chunks we start with")]
     [SerializeField] int startingChunksAmount=12;
+    [SerializeField] int checkpointChunkInterval=8;
     [Tooltip("Do not change chunk length value unless chunk prefab size reflects change")]
     [SerializeField] float chunkLength=10f;
     [SerializeField] float MoveSpeed=8f;
@@ -19,6 +21,7 @@ public class levelgenerator : MonoBehaviour
     [SerializeField] float minGravityz=-22f;
     [SerializeField] float maxGravityz=-2f;
     List<GameObject> chunks=new List<GameObject>();
+    int chunksSpawned=0;
     void Start()
   {
     SpawnStartingChunks();
@@ -57,12 +60,32 @@ public class levelgenerator : MonoBehaviour
   private void SpawnChunk()
   {
     float spawnPositionZ = CalculateSpawnPostionZ();
+
     Vector3 chunkSpawnPos = new Vector3(transform.position.x, transform.position.y, spawnPositionZ);
-    GameObject newChunkGo = Instantiate(chunkPrefab, chunkSpawnPos, Quaternion.identity, chunkParent);
+
+    GameObject chunkToSpawn = ChooseChunkToSpawn();
+
+    GameObject newChunkGo = Instantiate(chunkToSpawn, chunkSpawnPos, Quaternion.identity, chunkParent);
     chunks.Add(newChunkGo);
-    Chunks newChunk=newChunkGo.GetComponent<Chunks>();
-    newChunk.Init(this,scoremanager);
-    
+    Chunks newChunk = newChunkGo.GetComponent<Chunks>();
+    newChunk.Init(this, scoremanager);
+    chunksSpawned++;
+
+  }
+
+  private GameObject ChooseChunkToSpawn()
+  {
+    GameObject chunkToSpawn;
+    if (chunksSpawned % checkpointChunkInterval == 0 && chunksSpawned!=0)
+    {
+      chunkToSpawn = checkpointChunkPrefab;
+    }
+    else
+    {
+      chunkToSpawn = chunkPrefabs[Random.Range(0, chunkPrefabs.Length)];
+    }
+
+    return chunkToSpawn;
   }
 
   float CalculateSpawnPostionZ()
