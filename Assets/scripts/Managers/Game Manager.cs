@@ -1,5 +1,8 @@
+using System;
 using TMPro;
+using UnityEditor.Rendering;
 using UnityEngine;
+using UnityEngine.UIElements.Experimental;
 
 public class GameManager : MonoBehaviour
 {
@@ -8,8 +11,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] GameObject gameOverText;
     [SerializeField] float startTime=5f;
     float timeLeft;
-    bool gameOver=false;
-
+     bool gameOver=false;
+     public bool GameOver=>gameOver;
      void Start()
     {
         timeLeft=startTime;
@@ -22,6 +25,10 @@ public class GameManager : MonoBehaviour
     
     
   }
+  public bool Returnsameover()
+    {
+        return gameOver;
+    }
   void DecreaseTime()
     {
     if (gameOver)
@@ -33,12 +40,12 @@ public class GameManager : MonoBehaviour
 
     if (timeLeft <= 0f)
     {
-        GameOver();
+        PlayerGameOver();
     }
    }
  
   
-  void GameOver()
+  void PlayerGameOver()
     {
         gameOver=true;
         PlayerController.enabled=false;
@@ -47,6 +54,5 @@ public class GameManager : MonoBehaviour
         
     }
 
-
-
+  
 }
